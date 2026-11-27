@@ -217,5 +217,29 @@
   </div>
 </footer>
 
+<script>
+  // Конверсия Google Ads «WhatsApp клик»: сначала отправляем событие, потом открываем wa.me.
+  // Если тег не ответил (блокировщик, медленная сеть), переход всё равно будет через 1 секунду.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null;
+    if (!a || e.defaultPrevented || e.button !== 0) return;
+    var newTab = e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
+    var done = false;
+    function go() {
+      if (done || newTab) return;
+      done = true;
+      window.location.href = a.href;
+    }
+    if (!newTab) {
+      e.preventDefault();
+      setTimeout(go, 1000);
+    }
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18578600047/f1gbCNjOycAdEO_g-5pF',
+      'event_callback': go,
+      'event_timeout': 900
+    });
+  });
+</script>
 </body>
 </html>
